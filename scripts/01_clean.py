@@ -1,0 +1,13 @@
+import sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import pandas as pd
+from src.cleaning import clean
+
+raw = pd.read_csv(ROOT / "data/raw/Football.csv", low_memory=False)
+df = clean(raw)
+print(df.shape)
+print(pd.crosstab(df["League"], df["season_year"]))
+df.to_csv(ROOT / "data/processed/matches.csv", index=False)
