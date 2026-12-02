@@ -9,15 +9,11 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 from sklearn.metrics import accuracy_score, log_loss
 
-df = pd.read_csv(ROOT / "data/processed/features.csv")
+from src.config import FEATURES, RESULTS
+from src.data import load_split
 
-FEATURES = ["elo_diff",
-    "home_form_pts", "home_form_gf", "home_form_ga", "home_form_shots",
-    "away_form_pts", "away_form_gf", "away_form_ga", "away_form_shots"]
-
-df = df[df["season_year"] >= "2016/2017"].dropna(subset=FEATURES)
-train = df[df["season_year"] <= "2021/2022"]
-val   = df[df["season_year"] == "2022/2023"]
+train, val = load_split()
+print("train", train.shape, "val", val.shape)
 print("train", train.shape, "val", val.shape)
 
 # Baseline: always predict a home win

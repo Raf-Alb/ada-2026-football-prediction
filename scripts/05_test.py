@@ -9,18 +9,14 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 from sklearn.metrics import accuracy_score, log_loss, confusion_matrix
 
-# Load the processed features dataset and prepare training and testing sets
-df = pd.read_csv(ROOT / "data/processed/features.csv")
-FEATURES = ["elo_diff",
-    "home_form_pts", "home_form_gf", "home_form_ga", "home_form_shots",
-    "away_form_pts", "away_form_gf", "away_form_ga", "away_form_shots"]
-df = df[df["season_year"] >= "2016/2017"].dropna(subset=FEATURES)
-#split the dataset into training (train + val) and testing sets based on season_year
-train = df[df["season_year"] <= "2022/2023"]   # train + val
-test  = df[df["season_year"] == "2023/2024"]
+# Load features and build the final split (train+val = 2016/17–2022/23, test = 2023/24)
+from src.config import FEATURES, RESULTS
+from src.data import load_split, final_model
+
+train, test = load_split(final=True)
 
 # Train a logistic regression model on the training set and evaluate it on the test set
-model = make_pipeline(StandardScaler(), LogisticRegression(C=0.01, max_iter=1000))
+model = final_model()   # LogReg C=0.01, defined in src/data.py
 model.fit(train[FEATURES], train["result"])
 # Evaluate the model on the test set, with 3 possible outcomes: H, D, A (home win, draw, away win)
 proba = model.predict_proba(test[FEATURES])
@@ -44,4 +40,4 @@ print(test.groupby("League")["correct"].mean().round(3))
 coefs = pd.DataFrame(model[-1].coef_.T, index=FEATURES, columns=model.classes_)
 print("\nCoefficients (standardised):")
 print(coefs.round(3))
-coefs.to_csv(ROOT / "results/coefficients.csv")
+coefs.to_csv(RESULTS / "coefficients.csv")
