@@ -1,3 +1,4 @@
+# Written with help from Claude (Anthropic): rolling form features (last 5 matches) and Elo rating computation
 import pandas as pd
 
 ## split each match into two rows, one per team, to follow the team over time and compute rolling features

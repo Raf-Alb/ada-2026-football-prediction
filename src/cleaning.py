@@ -1,3 +1,4 @@
+# Written with help from Claude (Anthropic): cleaning function (league/season filter, date reconstruction, result, type conversion, duplicates)
 import pandas as pd
 
 LEAGUES = ["Premier-league", "Serie-a", "Bundesliga", "2-bundesliga", "Ligue-1", "Ligue-2"]

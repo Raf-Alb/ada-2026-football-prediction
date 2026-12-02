@@ -1,3 +1,4 @@
+# Written with help from Claude (Anthropic): final evaluation on the 2023/24 test season.
 import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]

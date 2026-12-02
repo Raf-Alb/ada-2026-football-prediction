@@ -1,3 +1,4 @@
+# Written with help from Claude (Anthropic): script that adds Elo and form features and saves features.csv
 ## Compute features for each match, including Elo ratings and recent form, and save to a CSV file.
 import sys
 from pathlib import Path
