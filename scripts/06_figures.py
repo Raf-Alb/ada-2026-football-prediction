@@ -91,4 +91,43 @@ ax.set_title("Calibration – 2023/24"); ax.legend()
 plt.savefig(FIGURES / "calibration.png", dpi=150, bbox_inches="tight")
 plt.close()
 
-print("Saved 4 figures to", FIGURES)
+# --- Figure 5: map of team styles (PCA) coloured by style group (k-means) ---
+from sklearn.cluster import KMeans
+from sklearn.decomposition import PCA
+from src.data import load_features
+from src.styles import STYLE, HOME_STYLE, AWAY_STYLE
+
+d = load_features()
+d = d[d["season_year"] < "2022/2023"]                                # training seasons only
+X = pd.concat([d[["home_team"] + HOME_STYLE].set_axis(["team"] + STYLE, axis=1),
+               d[["away_team"] + AWAY_STYLE].set_axis(["team"] + STYLE, axis=1)]).dropna()
+pca = make_pipeline(StandardScaler(), PCA(n_components=2)).fit(X[STYLE])
+S = pca.transform(X[STYLE])
+km = KMeans(n_clusters=3, n_init=10, random_state=0).fit(S)
+
+# Name the groups from their averages, because k-means numbers them at random
+means = X[STYLE].groupby(km.labels_).mean()
+dominant = means["possession"].idxmax()
+physical = means["fouls"].drop(dominant).idxmax()
+names = {g: "Dominant" if g == dominant else "Physical" if g == physical else "Calm" for g in means.index}
+
+# One point per team: its average position
+teams = pd.DataFrame(S, columns=["PC1", "PC2"]).assign(team=X["team"].to_numpy()).groupby("team").mean()
+teams["group"] = [names[g] for g in km.predict(teams[["PC1", "PC2"]].to_numpy())]
+
+fig, ax = plt.subplots(figsize=(9, 6))
+for name, color in [("Dominant", "tab:blue"), ("Physical", "tab:orange"), ("Calm", "tab:green")]:
+    t = teams[teams["group"] == name]
+    ax.scatter(t["PC1"], t["PC2"], s=18, color=color, label=name)
+for t in ["Manchester City", "Liverpool", "Bayern Munich", "PSG", "Juventus",
+          "Atalanta", "Torino", "Burnley", "Norwich"]:
+    ax.annotate(t, teams.loc[t, ["PC1", "PC2"]], xytext=(4, 4), textcoords="offset points", fontsize=9)
+ax.set_xlim(right=teams["PC1"].max() + 1.5)                          # room for the labels
+share = pca[-1].explained_variance_ratio_
+ax.set_xlabel(f"PC1: domination ({share[0]:.0%} of variance)")
+ax.set_ylabel(f"PC2: offsides and fouls ({share[1]:.0%} of variance)")
+ax.set_title("Map of team styles – 2016/17 to 2021/22"); ax.legend()
+plt.savefig(FIGURES / "style_map.png", dpi=150, bbox_inches="tight")
+plt.close()
+
+print("Saved 5 figures to", FIGURES)

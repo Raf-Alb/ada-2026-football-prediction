@@ -1,9 +1,11 @@
 model,acc,logloss
-LogReg C=0.01,0.51,1.003
-HGB lr=0.1 depth=3,0.51,1.0031
-LogReg C=1,0.51,1.0034
-LogReg C=0.1,0.51,1.0034
-LogReg C=10,0.51,1.0034
-HGB lr=0.03 depth=3,0.509,1.0041
-HGB lr=0.03 depth=5,0.503,1.0074
-HGB lr=0.1 depth=5,0.501,1.0106
+LogReg C=0.1,0.5058,1.0086
+LogReg C=0.01,0.5062,1.0086
+LogReg C=1,0.5055,1.0086
+LogReg C=0.001,0.5031,1.0105
+XGBoost lr=0.03 depth=2,0.5035,1.0119
+XGBoost lr=0.03 depth=3,0.5043,1.0128
+XGBoost lr=0.1 depth=2,0.5035,1.0157
+XGBoost lr=0.03 depth=5,0.4994,1.019
+XGBoost lr=0.1 depth=3,0.4998,1.0228
+XGBoost lr=0.1 depth=5,0.4884,1.0497
