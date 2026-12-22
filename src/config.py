@@ -14,4 +14,9 @@ FEATURES = ["elo_diff",
 FIRST_SEASON = "2016/2017"   # shot stats ≥99% complete from here
 VAL_SEASON = "2022/2023"
 TEST_SEASON = "2023/2024"
-BEST_C = 0.01                # chosen in 04_tune.py
+BEST_C = 0.01    # chosen in 04_tune.py
+
+# Long-run dominance, added after the comparison in 07_styles.py
+DOMINANCE = ["home_style_possession", "away_style_possession",
+             "home_style_shot_share", "away_style_shot_share"]
+FINAL_FEATURES = FEATURES + DOMINANCE

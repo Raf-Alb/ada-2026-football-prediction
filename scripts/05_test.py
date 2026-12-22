@@ -11,7 +11,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.metrics import accuracy_score, log_loss, confusion_matrix
 
 # Load features and build the final split (train+val = 2016/17–2022/23, test = 2023/24)
-from src.config import FEATURES, RESULTS
+from src.config import FINAL_FEATURES as FEATURES, RESULTS
 from src.data import load_split, final_model
 
 train, test = load_split(final=True)
@@ -42,3 +42,15 @@ coefs = pd.DataFrame(model[-1].coef_.T, index=FEATURES, columns=model.classes_)
 print("\nCoefficients (standardised):")
 print(coefs.round(3))
 coefs.to_csv(RESULTS / "coefficients.csv")
+
+# Same test matches, simpler models: what did each step add?
+from src.config import FEATURES as FORM_FEATURES
+rows = []
+for name, cols in {"Elo": ["elo_diff"], "Elo + form": FORM_FEATURES,
+                   "Elo + form + dominance (final)": FEATURES}.items():
+    m = final_model().fit(train[cols], train["result"])
+    rows.append({"model": name, "acc": accuracy_score(test["result"], m.predict(test[cols])),
+                 "logloss": log_loss(test["result"], m.predict_proba(test[cols]), labels=m.classes_)})
+table = pd.DataFrame(rows).round(4)
+print(table.to_string(index=False))
+table.to_csv(RESULTS / "test_comparison.csv", index=False)

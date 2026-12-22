@@ -13,7 +13,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.metrics import ConfusionMatrixDisplay
 
 # Load features and rebuild the same split as 05_test.py 
-from src.config import FEATURES, FIGURES
+from src.config import FINAL_FEATURES as FEATURES, FIGURES
 from src.data import load_split, final_model
 
 train, test = load_split(final=True)

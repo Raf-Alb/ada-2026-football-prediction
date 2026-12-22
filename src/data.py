@@ -4,7 +4,7 @@ import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
-from src.config import DATA_PROCESSED, FEATURES, FIRST_SEASON, VAL_SEASON, TEST_SEASON, BEST_C
+from src.config import DATA_PROCESSED, FEATURES, FIRST_SEASON, VAL_SEASON, TEST_SEASON, BEST_C, FINAL_FEATURES
 
 def load_features():
     """Feature table restricted to the modelling window, rows with missing form dropped."""
@@ -15,6 +15,7 @@ def load_split(final=False):
     """final=False -> (train, val) for tuning; final=True -> (train+val, test)."""
     df = load_features()
     if final:
+        df = df.dropna(subset=FINAL_FEATURES)
         return df[df["season_year"] <= VAL_SEASON], df[df["season_year"] == TEST_SEASON]
     return df[df["season_year"] < VAL_SEASON], df[df["season_year"] == VAL_SEASON]
 

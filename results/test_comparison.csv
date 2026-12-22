@@ -1,0 +1,4 @@
+model,acc,logloss
+Elo,0.5039,1.0081
+Elo + form,0.5025,1.0058
+Elo + form + dominance (final),0.5059,1.0005

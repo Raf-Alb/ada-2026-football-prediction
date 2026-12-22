@@ -2,9 +2,9 @@
 
 Advanced Data Analytics, HEC Lausanne, Autumn 2026. Author: Rafael Alves Albuquerque
 
-Can pre-match information (Elo rating and recent form) predict the outcome (home win / draw / away win) of
-football matches better than always predicting a home win? On the 2023/24 season (6 European leagues, 2,057 matches),
-a multinomial logistic regression reaches **50.2 % accuracy vs 42.8 %** for the home-win baseline.
+Can pre-match information (Long-run dominance, Elo rating and recent form) predict the outcome (home win / draw / away win) of
+football matches better than always predicting a home win? On the 2023/24 season (6 European leagues, 2,036 matches),
+a multinomial logistic regression reaches **50.6 % accuracy vs 42.9 %** for the home-win baseline.
 
 ## Data
 - Source: [Football match statistics] 
@@ -30,6 +30,8 @@ Run from the project root, in this order:
 | 4. Tuning | `python scripts/04_tune.py` | `results/tuning.csv` |
 | 5. Final test | `python scripts/05_test.py` | test scores, `results/coefficients.csv` |
 | 6. Figures | `python scripts/06_figures.py` | `figures/*.png` |
+| 7. Styles | `python scripts/07_styles.py` | `results/ablation.csv` & `results/bootstrap.csv` |
+
 
 Exploratory analysis: `notebooks/01_inspect.ipynb`.
 
