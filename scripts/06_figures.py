@@ -59,7 +59,7 @@ for i, (m, d) in enumerate(zip(g["Model"], gain)):
             color="green" if d > 0 else "red")
 ax.set_xlim(0, 0.68)                                                 # room for the labels
 ax.legend(loc="lower right", bbox_to_anchor=(1, 1.02), ncol=2, frameon=False)  # legend above the plot
-plt.xlabel("Accuracy"); plt.title("Accuracy per league – 2023/24", pad=25)
+plt.xlabel("Accuracy"); plt.title("Accuracy per league – 2023/24", pad=40)
 plt.savefig(FIGURES / "accuracy_per_league.png", dpi=150, bbox_inches="tight"); 
 plt.close()
 
