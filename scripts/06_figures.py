@@ -76,4 +76,19 @@ plt.title("Feature weights – Elo dominates")
 plt.savefig(FIGURES / "coefficients.png", dpi=150, bbox_inches="tight")
 plt.close()
 
-print("Saved 3 figures to", FIGURES)
+# --- Figure 4: calibration, are the predicted probabilities right? ---
+from sklearn.calibration import calibration_curve
+
+proba = model.predict_proba(test[FEATURES])
+fig, ax = plt.subplots(figsize=(5, 5))
+ax.plot([0, 1], [0, 1], "--", color="grey", label="Perfect")
+for label, name in [("H", "Home win"), ("D", "Draw"), ("A", "Away win")]:
+    p = proba[:, list(model.classes_).index(label)]
+    real, predicted = calibration_curve(test["result"] == label, p, n_bins=8, strategy="quantile")
+    ax.plot(predicted, real, marker="o", label=name)
+ax.set_xlabel("Predicted probability"); ax.set_ylabel("How often it happened")
+ax.set_title("Calibration – 2023/24"); ax.legend()
+plt.savefig(FIGURES / "calibration.png", dpi=150, bbox_inches="tight")
+plt.close()
+
+print("Saved 4 figures to", FIGURES)
