@@ -60,9 +60,9 @@ def clean(df):
     for c in STAT_COLS:
         df[c] = pd.to_numeric(df[c], errors="coerce")
 
-    # 5. Team names: remove stray spaces
-    df["home_team"] = df["home_team"].str.strip()
-    df["away_team"] = df["away_team"].str.strip()
+    # 5. Team names: remove the red-card count some names carry ("Napoli\n2"), and stray spaces
+    for c in ["home_team", "away_team"]:
+        df[c] = df[c].str.split("\n").str[0].str.strip()
 
     # 6. Duplicates
     dup = df.duplicated(subset=["date", "home_team", "away_team"])
