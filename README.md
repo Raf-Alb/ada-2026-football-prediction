@@ -24,12 +24,13 @@ Run from the project root, in this order:
 | Step | Command | Output |
 |---|---|---|
 | 1. Clean | `python scripts/01_clean.py` | `data/processed/matches.csv` |
-| 2. Features (Elo, form) | `python scripts/02_features.py` | `data/processed/features.csv` |
+| 2. Features (Elo, form, style) | `python scripts/02_features.py` | `data/processed/features.csv` |
 | 3. First model | `python scripts/03_model.py` | validation scores |
 | 4. Tuning | `python scripts/04_tune.py` | `results/tuning.csv` |
-| 5. Final test | `python scripts/05_test.py` | test scores, `results/coefficients.csv` |
+| 5. Final test | `python scripts/05_test.py` | test scores, `results/coefficients.csv`, `results/test_comparison.csv` |
 | 6. Figures | `python scripts/06_figures.py` | `figures/*.png` |
 | 7. Styles | `python scripts/07_styles.py` | `results/ablation.csv` & `results/bootstrap.csv` |
+| 8. Errors | `python scripts/08_errors.py` | `results/confidence.csv`, `results/league_balance.csv`, `figures/league_balance.png` |
 
 
 Notebooks (run steps 1 and 2 first, because they read `data/processed/`):
