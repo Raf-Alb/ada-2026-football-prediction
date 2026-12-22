@@ -1,4 +1,4 @@
-# Predicting football match outcomes with Elo and recent form
+# DOES PLAYING STYLE MATTER? PREDICTING FOOTBALL MATCH OUTCOMES BEYOND ELO
 
 Advanced Data Analytics, HEC Lausanne, Autumn 2026. Author: Rafael Alves Albuquerque
 
@@ -36,7 +36,7 @@ Notebooks (run steps 1 and 2 first, because they read `data/processed/`):
 - `notebooks/01_inspect.ipynb`: data exploration and quality checks
 - `notebooks/02_styles.ipynb`: playing styles (PCA, k-means groups, style match-ups)
 
-Running time: about 1 minute in total on the a laptop ; no extra resources needed.
+Running time: about 1 minute in total on a laptop ; no extra resources needed.
 
 ## Repository structure
 ```
