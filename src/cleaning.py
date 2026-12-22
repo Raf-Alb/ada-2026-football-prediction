@@ -13,7 +13,8 @@ STAT_COLS = [
     "Corner_Kicks_Home", "Corner_Kicks_Host",
     "Fouls_Home", "Fouls_Host",
     "Red_Cards_Home", "Red_Cards_Host",
-    "Yellow_Cards_Home", "Yellow_Cards_Host",
+    "Yellow_Cards_Home", "Yellow_Cards_Host", 
+    "Offsides_Home", "Offsides_Host",
 ]
 BASE_COLS = ["Country", "League", "season_year", "date",
              "home_team", "away_team", "home_score", "away_score", "result"]
