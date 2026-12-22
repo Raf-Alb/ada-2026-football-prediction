@@ -18,6 +18,9 @@ STAT_COLS = [
 BASE_COLS = ["Country", "League", "season_year", "date",
              "home_team", "away_team", "home_score", "away_score", "result"]
 
+# First matchday of 2019/20 in the leagues that finished in summer 2020 (COVID)
+START_2019 = {"Premier-league": "2019-08-09", "Serie-a": "2019-08-24",
+              "Bundesliga": "2019-08-16", "2-bundesliga": "2019-07-26"}
 
 def build_date(df):
     """Date_day is 'day.month' with no year: take the year from the season."""
@@ -26,8 +29,11 @@ def build_date(df):
     month = dm[1].replace("1", "10").astype(int) # The raw file writes October as "1" (30.1) and January as "01" (30.01)
     start_year = df["season_year"].str[:4].astype(int)
     year = start_year.where(month >= 7, start_year + 1)
-    return pd.to_datetime(dict(year=year, month=month, day=day), errors="coerce")
-
+    date = pd.to_datetime(dict(year=year, month=month, day=day), errors="coerce")
+    # 2019/20: a date before the first matchday really belongs to 2020
+    first_day = pd.to_datetime(df["League"].map(START_2019))
+    late = (df["season_year"] == "2019/2020") & (date < first_day)
+    return date.where(~late, date + pd.DateOffset(years=1))
 
 def clean(df):
     df = df.copy()
