@@ -23,7 +23,7 @@ def build_date(df):
     """Date_day is 'day.month' with no year: take the year from the season."""
     dm = df["Date_day"].astype(str).str.split(".", expand=True)
     day = dm[0].astype(int)
-    month = dm[1].astype(int)
+    month = dm[1].replace("1", "10").astype(int) # The raw file writes October as "1" (30.1) and January as "01" (30.01)
     start_year = df["season_year"].str[:4].astype(int)
     year = start_year.where(month >= 7, start_year + 1)
     return pd.to_datetime(dict(year=year, month=month, day=day), errors="coerce")
