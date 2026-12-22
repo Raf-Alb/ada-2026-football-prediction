@@ -1,5 +1,9 @@
 # Written with help from Claude (Anthropic): playing-style features
 import pandas as pd
+from sklearn.cluster import KMeans
+from sklearn.decomposition import PCA
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 # short name -> column prefix in the raw data (each exists as _Home and _Host)
 STYLE_STATS = {
@@ -38,4 +42,22 @@ def add_style(df, n=20, min_periods=10):
         rows = long["side"] == side
         part = past[rows].set_index(long.loc[rows, "match_id"])
         out = out.join(part.add_prefix(f"{side}_style_"))
+    return out
+
+STYLE = ["possession", "shot_share", "corners", "fouls", "offsides"]
+HOME_STYLE = [f"home_style_{s}" for s in STYLE]
+AWAY_STYLE = [f"away_style_{s}" for s in STYLE]
+
+
+def add_matchup(train, val, k=3):
+    """Learn the style groups on train only, then give every match its pair of groups."""
+    both = pd.concat([train[HOME_STYLE].set_axis(STYLE, axis=1),
+                      train[AWAY_STYLE].set_axis(STYLE, axis=1)])
+    grouper = make_pipeline(StandardScaler(), PCA(n_components=2),
+                            KMeans(n_clusters=k, n_init=10, random_state=0)).fit(both)
+    out = []
+    for part in [train, val]:
+        h = grouper.predict(part[HOME_STYLE].set_axis(STYLE, axis=1))
+        a = grouper.predict(part[AWAY_STYLE].set_axis(STYLE, axis=1))
+        out.append(part.assign(pair=[f"{i}-{j}" for i, j in zip(h, a)]))
     return out

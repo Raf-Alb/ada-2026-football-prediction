@@ -1,0 +1,5 @@
+from,to,gain,low,high
+Elo,Elo + form,0.0018,-0.0003,0.0038
+Elo + form,Elo + form + style,0.0026,0.0005,0.0048
+Elo + form,Elo + form + dominance,0.0039,0.0015,0.0063
+Elo + form + dominance,Elo + form + dominance + style,0.0004,-0.0009,0.0018
