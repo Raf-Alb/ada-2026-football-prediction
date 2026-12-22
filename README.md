@@ -7,8 +7,7 @@ football matches better than always predicting a home win? On the 2023/24 season
 a multinomial logistic regression reaches **50.6 % accuracy vs 42.9 %** for the home-win baseline.
 
 ## Data
-- Source: [Football match statistics] 
-(https://www.kaggle.com/datasets/gokhanergul/football-match-statistics) Gökhan Ergül and Sadık Can Barut  (Kaggle). Licence: MIT.
+- Source: [Football match statistics](https://www.kaggle.com/datasets/gokhanergul/football-match-statistics) Gökhan Ergül and Sadık Can Barut  (Kaggle). Licence: MIT.
 - The raw data is included at `data/raw/Football.csv`.
 - Leagues kept: Premier League, Serie A, Bundesliga, 2. Bundesliga, Ligue 1, Ligue 2 (complete seasons only).
 
@@ -33,9 +32,11 @@ Run from the project root, in this order:
 | 7. Styles | `python scripts/07_styles.py` | `results/ablation.csv` & `results/bootstrap.csv` |
 
 
-Exploratory analysis: `notebooks/01_inspect.ipynb`.
+Notebooks (run steps 1 and 2 first, because they read `data/processed/`):
+- `notebooks/01_inspect.ipynb`: data exploration and quality checks
+- `notebooks/02_styles.ipynb`: playing styles (PCA, k-means groups, style match-ups)
 
-Running time: under 1 minute in total on the provided workspace; no extra resources needed.
+Running time: about 1 minute in total on the a laptop ; no extra resources needed.
 
 ## Repository structure
 ```
