@@ -49,5 +49,8 @@ notebooks/         exploratory analysis
 results/ figures/  outputs used in the paper
 ```
 
+## Presentation
+[Video recording (about 16 minutes)](https://docs.google.com/videos/d/1FD8mxAUMgjsolkXSNvLNiVdgnHVGZiYG9zyOjVbWeBc/play?usp=sharing)
+
 ## Declaration of tools
 Code and text were written with the help of Claude (Anthropic); see the appendix of the paper for details.
