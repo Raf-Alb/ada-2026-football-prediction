@@ -1,4 +1,4 @@
-# Written with help from Claude (Anthropic): code for the three report figures.
+# Written with help from Claude (Anthropic): code for the five report figures.
 # Make the project folder importable, whatever folder we run from 
 import sys
 from pathlib import Path
